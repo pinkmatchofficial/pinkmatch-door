@@ -3,7 +3,7 @@
   const PM = window.PM;
   const $ = (id) => document.getElementById(id);
   const LEAK = !!PM.leak;  // 누수 페이지 (/{지역}/leak/)
-  const REQS = ["현관문이 안 열려요", "도어락 고장·수리", "설치·교체", "방문·욕실문", "기타 (직접 입력)"];
+  const REQS = ["현관문이 안 열려요", "도어락 고장·수리", "설치·교체", "기타 (직접 입력)"];
   const S = { req: "현관문이 안 열려요", addr: null, token: "", sending: false };
 
   function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600); }
@@ -95,7 +95,6 @@
     const text = `${SRC.query || ""} ${SRC.kw || ""}`.replace(/\s+/g, "");
     if (!text) return null;
     const key = /번호키/.test(text) && !/도어락/.test(text) ? "번호키" : "도어락";
-    if (/방문|욕실문|욕실손잡이|화장실문/.test(text)) return [/교체|설치/.test(text) ? "방문 손잡이 설치, 교체" : "방문 잠김, 개문", "방문·욕실문"];
     if (/개문|잠금해제|문열기/.test(text)) return [`${key} 개문, 수리`, "현관문이 안 열려요"];
     if (/안열|잠김|잠겼|먹통|비밀번호|전원|안켜|방전|터치|경고음|작동안/.test(text)) return [`${key} 고장, 수리`, "현관문이 안 열려요"];
     if (/교체|설치/.test(text)) return [`${key} 설치, 교체`, "설치·교체"];
