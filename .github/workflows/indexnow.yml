@@ -12,7 +12,7 @@ jobs:
           fetch-depth: 2
       - name: 바뀐 페이지만 네이버에 알리기
         env:
-          KEY: "cb97b4e835338cc36fd9f38f73dcf09a"
+          KEY: "d9573667504a9fc19c7b5e181c724f88"
         run: |
           python3 - <<'PY'
           import json, os, subprocess, urllib.request
